@@ -54,17 +54,17 @@
 
       .tabs {
         position: fixed;
-        top: 0;
-        left: 0;
+        top: 0.85rem;
+        left: 50%;
+        transform: translateX(-50%);
         z-index: 10;
         display: flex;
-        width: 100%;
+        width: fit-content;
         justify-content: center;
-        padding: 0.85rem;
-        background: rgba(255, 239, 245, 0.93);
-        border-bottom: 1px solid rgba(142, 63, 89, 0.22);
-        box-shadow: 0 14px 40px rgba(142, 63, 89, 0.1);
-        backdrop-filter: blur(18px);
+        padding: 0;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
       }
 
       .tab-pill {
@@ -73,7 +73,9 @@
         padding: 0.28rem;
         border: 1px solid rgba(142, 63, 89, 0.24);
         border-radius: 999px;
-        background: rgba(255, 247, 250, 0.78);
+        background: rgba(255, 247, 250, 0.9);
+        box-shadow: 0 14px 40px rgba(142, 63, 89, 0.12);
+        backdrop-filter: blur(18px);
       }
 
       .tabs a,
@@ -120,6 +122,17 @@
         border-radius: 1.6rem;
         background: rgba(255, 255, 255, 0.46);
         box-shadow: 0 22px 70px rgba(142, 63, 89, 0.08);
+        transition: opacity 220ms ease, filter 220ms ease, transform 220ms ease;
+      }
+
+      main.section-focus > section:not(.active-section) {
+        opacity: 0.48;
+        filter: saturate(0.72);
+      }
+
+      main.section-focus > section.active-section {
+        opacity: 1;
+        filter: none;
       }
 
       .hero {
@@ -186,6 +199,7 @@
 
       .hero-body {
         grid-template-columns: 0.82fr 1.18fr;
+        align-items: center;
       }
 
       .two-column {
@@ -198,8 +212,12 @@
         gap: 0.85rem;
       }
 
+      .single-photo {
+        grid-template-columns: 1fr;
+      }
+
       .photo-card {
-        min-height: 4.8rem;
+        min-height: 24rem;
         border-radius: 1.1rem;
         overflow: hidden;
         background: linear-gradient(135deg, #f5b7c8, #f9d3da 50%, #bdd1bc);
@@ -207,7 +225,7 @@
       }
 
       .photo-card.large {
-        min-height: 10.5rem;
+        min-height: 26rem;
         grid-row: span 2;
       }
 
@@ -217,6 +235,7 @@
         height: 100%;
         object-fit: cover;
         object-position: center center;
+        transform: scale(1.35);
       }
 
       .hero-copy,
@@ -309,6 +328,7 @@
         margin-top: 0.8rem;
         color: var(--ink-soft);
         line-height: 1.45;
+        white-space: pre-line;
       }
 
       .graph-card,
@@ -485,6 +505,7 @@
       <nav class="tabs" aria-label="Portfolio sections">
         <div class="tab-pill">
           <a href="#intro">Intro</a>
+          <a href="#experience">Experience</a>
           <a href="#stats">Stats</a>
           <a href="#reviews">Reviews</a>
           <a href="#contact">Contact</a>
@@ -494,27 +515,21 @@
       <section class="hero" id="intro">
         <div class="hero-title">
           <h1>Daria Toguleva</h1>
-          <p class="subtitle">SAT Math Section, ACT Math Section, and school math tutoring</p>
+          <p class="subtitle">SAT/ACT Math sections, and school math tutoring</p>
         </div>
 
         <div class="hero-body">
-          <div class="photo-grid" aria-label="Three photos of Daria">
-            <div class="photo-card large">
-              <img src="public/PHOTO-2024-07-23-14-44-12.jpg" alt="Daria Toguleva" />
-            </div>
+          <div class="photo-grid single-photo" aria-label="Photo of Daria">
             <div class="photo-card">
-              <img src="public/PHOTO-2025-07-21-16-08-46%203.jpg" alt="Daria tutoring" />
-            </div>
-            <div class="photo-card">
-              <img src="public/PHOTO-2025-07-21-16-08-55%202.jpg" alt="Daria portrait" />
+              <img src="PHOTO-2025-07-21-16-08-55%202.jpg" alt="Daria portrait" />
             </div>
           </div>
 
           <div class="hero-copy">
             <p>
-              Hi, I am an incoming second-year computer science student at Georgia Institute of Technology,
-              and I have been tutoring for over four years. I help students with ACT Math, SAT Math, and math
-              classes from grade 6 through AP, dual enrollment, and college-level work.
+              Hi, I am a second-year computer science student at Georgia Institute of Technology, and I have
+              been tutoring for over four years. I help students with ACT Math, SAT Math, and math classes
+              from grade 6 through AP, dual enrollment, and college-level work.
             </p>
             <p>
               I work with students who need math to feel less stressful and more structured, whether they are
@@ -524,12 +539,12 @@
         </div>
 
         <div class="hero-actions">
-          <a class="button primary" href="https://www.linkedin.com/in/daria-toguleva">LinkedIn</a>
-          <a class="button" href="https://www.facebook.com/profile.php?id=61569187016152">Facebook</a>
+          <a class="button primary" href="https://www.linkedin.com/in/daria-toguleva" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="button" href="https://www.facebook.com/profile.php?id=61569187016152" target="_blank" rel="noreferrer">Facebook</a>
         </div>
       </section>
 
-      <section class="section two-column">
+      <section class="section two-column" id="experience">
         <div>
           <p class="eyebrow">Experience</p>
           <h2>A tutor with strong math roots and real test experience.</h2>
@@ -558,41 +573,8 @@
         <div class="stat-grid">
           <article class="stat-card"><strong>4+ years</strong><span>teaching ACT, SAT, and school math</span></article>
           <article class="stat-card"><strong>1500</strong><span>SAT score</span></article>
-          <article class="stat-card"><strong>5s</strong><span>AP Calculus BC and AP Statistics scores</span></article>
+          <article class="stat-card"><strong>5</strong><span>AP Calculus BC<br />AP Statistics score</span></article>
           <article class="stat-card"><strong>4.3</strong><span>high school GPA</span></article>
-        </div>
-
-        <div class="graph-grid">
-          <article class="graph-card">
-            <div class="graph-heading">
-              <h3>Class Math Growth</h3>
-              <span>average letter grade progress</span>
-            </div>
-            <div class="bar-chart" aria-label="Math grades improved from C plus to B plus">
-              <div class="bar-item"><span>C+</span><div class="bar short"></div><small>Start</small></div>
-              <div class="bar-item"><span>B</span><div class="bar medium"></div><small>6 weeks</small></div>
-              <div class="bar-item"><span>B+</span><div class="bar tall"></div><small>12 weeks</small></div>
-            </div>
-            <p>With consistent classes, students often improved by about one letter grade in their math course.</p>
-          </article>
-
-          <article class="graph-card">
-            <div class="graph-heading">
-              <h3>SAT Math Growth</h3>
-              <span>sample student score trend</span>
-            </div>
-            <div class="line-chart" aria-label="SAT Math scores improved from 610 to 730">
-              <div class="line-segment one"></div>
-              <div class="line-segment two"></div>
-              <div class="point p1"><span>610</span></div>
-              <div class="point p2"><span>670</span></div>
-              <div class="point p3"><span>730</span></div>
-            </div>
-            <p>
-              For SAT Math, students who met consistently improved by 100+ points, with larger gains depending
-              on class frequency and practice time.
-            </p>
-          </article>
         </div>
       </section>
 
@@ -603,15 +585,15 @@
         </div>
         <div class="review-grid">
           <article class="review-card">
-            <p>"She made ACT math feel organized instead of overwhelming. My daughter finally knew what to practice each week."</p>
+            <p>"Daria tested my daughter's ability, found the exact topics she was struggling with, and gave her practice that matched what she needed."</p>
             <strong>Melissa R.</strong>
           </article>
           <article class="review-card">
-            <p>"The explanations were calm, clear, and actually stuck. I went from guessing to solving with a plan."</p>
+            <p>"She helped my daughter choose the right math courses for college applications and gave her really helpful advice about admissions."</p>
             <strong>Jordan M.</strong>
           </article>
           <article class="review-card">
-            <p>"Our sessions were focused but never stressful. She helped me catch up in precalculus and feel confident again."</p>
+            <p>"She has such a nice approach to teaching and is very patient when explaining. I never felt rushed or embarrassed to ask questions."</p>
             <strong>Anika S.</strong>
           </article>
         </div>
@@ -624,11 +606,43 @@
           <p>Reach out for ACT Math, SAT Math, grade 6+ math, AP math, dual enrollment math, or regular class support.</p>
         </div>
         <div class="contact-links">
-          <a href="https://www.linkedin.com/in/daria-toguleva">LinkedIn</a>
-          <a href="https://www.facebook.com/profile.php?id=61569187016152">Facebook</a>
+          <a href="https://www.linkedin.com/in/daria-toguleva" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://www.facebook.com/profile.php?id=61569187016152" target="_blank" rel="noreferrer">Facebook</a>
           <a href="mailto:hello@example.com">Email me</a>
         </div>
       </section>
     </main>
+    <script>
+      (() => {
+        const main = document.querySelector("main");
+        const sections = [...document.querySelectorAll("main > section")];
+        if (!main || !sections.length || !("IntersectionObserver" in window)) return;
+        const visible = new Map();
+        const setActive = () => {
+          const contact = document.querySelector("#contact");
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+          const active = atBottom && contact
+            ? contact
+            : [...visible.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || sections[0];
+          main.classList.add("section-focus");
+          sections.forEach((section) => {
+            section.classList.toggle("active-section", section === active);
+          });
+        };
+        window.addEventListener("scroll", setActive, { passive: true });
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) visible.set(entry.target, entry.intersectionRatio);
+              else visible.delete(entry.target);
+            });
+            setActive();
+          },
+          { threshold: [0.18, 0.35, 0.55, 0.75], rootMargin: "-18% 0px -28% 0px" }
+        );
+        sections.forEach((section) => observer.observe(section));
+        setActive();
+      })();
+    </script>
   </body>
 </html>

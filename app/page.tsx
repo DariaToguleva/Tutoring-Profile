@@ -1,24 +1,24 @@
 const stats = [
   { value: "4+ years", label: "teaching ACT, SAT, and school math" },
   { value: "1500", label: "SAT score" },
-  { value: "5s", label: "AP Calculus BC and AP Statistics scores" },
+  { value: "5", label: "AP Calculus BC\nAP Statistics score" },
   { value: "4.3", label: "high school GPA" },
 ];
 
 const reviews = [
   {
     quote:
-      "She made ACT math feel organized instead of overwhelming. My daughter finally knew what to practice each week.",
+      "Daria tested my daughter's ability, found the exact topics she was struggling with, and gave her practice that matched what she needed.",
     name: "Melissa R.",
   },
   {
     quote:
-      "The explanations were calm, clear, and actually stuck. I went from guessing to solving with a plan.",
+      "She helped my daughter choose the right math courses for college applications and gave her really helpful advice about admissions.",
     name: "Jordan M.",
   },
   {
     quote:
-      "Our sessions were focused but never stressful. She helped me catch up in precalculus and feel confident again.",
+      "She has such a nice approach to teaching and is very patient when explaining. I never felt rushed or embarrassed to ask questions.",
     name: "Anika S.",
   },
 ];
@@ -29,6 +29,7 @@ export default function Home() {
       <nav className="tabs" aria-label="Portfolio sections">
         <div className="tab-pill">
           <a href="#intro">Intro</a>
+          <a href="#experience">Experience</a>
           <a href="#stats">Stats</a>
           <a href="#reviews">Reviews</a>
           <a href="#contact">Contact</a>
@@ -38,25 +39,11 @@ export default function Home() {
       <section className="hero section-box" id="intro">
         <div className="hero-title">
           <h1>Daria Toguleva</h1>
-          <p className="subtitle">
-            SAT Math Section, ACT Math Section, and school math tutoring
-          </p>
+          <p className="subtitle">SAT/ACT Math sections, and school math tutoring</p>
         </div>
 
         <div className="hero-body">
-          <div className="photo-grid" aria-label="Three photo placeholders">
-            <div className="photo-card large">
-              <img
-                src="/PHOTO-2024-07-23-14-44-12.jpg"
-                alt="Daria Toguleva"
-              />
-            </div>
-            <div className="photo-card">
-              <img
-                src="/PHOTO-2025-07-21-16-08-46 3.jpg"
-                alt="Daria tutoring"
-              />
-            </div>
+          <div className="photo-grid single-photo" aria-label="Photo of Daria">
             <div className="photo-card">
               <img
                 src="/PHOTO-2025-07-21-16-08-55 2.jpg"
@@ -66,11 +53,10 @@ export default function Home() {
           </div>
           <div className="hero-copy">
             <p className="lead">
-              Hi, I am an incoming second-year computer science student at
-              Georgia Institute of Technology, and I have been tutoring for over
-              four years. I help students with ACT Math, SAT Math, and math
-              classes from grade 6 through AP, dual enrollment, and
-              college-level work.
+              Hi, I am a second-year computer science student at Georgia
+              Institute of Technology, and I have been tutoring for over four
+              years. I help students with ACT Math, SAT Math, and math classes
+              from grade 6 through AP, dual enrollment, and college-level work.
             </p>
             <p>
               I work with students who need math to feel less stressful and more
@@ -83,12 +69,16 @@ export default function Home() {
           <a
             className="primary-button"
             href="https://www.linkedin.com/in/daria-toguleva"
+            target="_blank"
+            rel="noreferrer"
           >
             LinkedIn
           </a>
           <a
             className="secondary-button"
             href="https://www.facebook.com/profile.php?id=61569187016152"
+            target="_blank"
+            rel="noreferrer"
           >
             Facebook
           </a>
@@ -131,54 +121,6 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <div className="graph-grid">
-          <article className="graph-card">
-            <div className="graph-heading">
-              <h3>Class Math Growth</h3>
-              <span>average letter grade progress</span>
-            </div>
-            <div className="bar-chart" aria-label="Math grades improved from C plus to B plus">
-              <div className="bar-item">
-                <span>C+</span>
-                <div className="bar short"></div>
-                <small>Start</small>
-              </div>
-              <div className="bar-item">
-                <span>B</span>
-                <div className="bar medium"></div>
-                <small>6 weeks</small>
-              </div>
-              <div className="bar-item">
-                <span>B+</span>
-                <div className="bar tall"></div>
-                <small>12 weeks</small>
-              </div>
-            </div>
-            <p>
-              With consistent classes, students often improved by about one
-              letter grade in their math course.
-            </p>
-          </article>
-
-          <article className="graph-card">
-            <div className="graph-heading">
-              <h3>SAT Math Growth</h3>
-              <span>sample student score trend</span>
-            </div>
-            <div className="line-chart" aria-label="SAT Math scores improved from 610 to 730">
-              <div className="line-segment one"></div>
-              <div className="line-segment two"></div>
-              <div className="point p1"><span>610</span></div>
-              <div className="point p2"><span>670</span></div>
-              <div className="point p3"><span>730</span></div>
-            </div>
-            <p>
-              For SAT Math, students who met consistently improved by 100+
-              points, with larger gains depending on class frequency and
-              practice time.
-            </p>
-          </article>
-        </div>
       </section>
 
       <section className="section section-box" id="reviews">
@@ -206,15 +148,53 @@ export default function Home() {
           </p>
         </div>
         <div className="contact-links">
-          <a href="https://www.linkedin.com/in/daria-toguleva">
+          <a
+            href="https://www.linkedin.com/in/daria-toguleva"
+            target="_blank"
+            rel="noreferrer"
+          >
             LinkedIn
           </a>
-          <a href="https://www.facebook.com/profile.php?id=61569187016152">
+          <a
+            href="https://www.facebook.com/profile.php?id=61569187016152"
+            target="_blank"
+            rel="noreferrer"
+          >
             Facebook
           </a>
           <a href="mailto:hello@example.com">Email me</a>
         </div>
       </section>
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `
+            (() => {
+              const main = document.querySelector("main");
+              const sections = [...document.querySelectorAll(".section-box")];
+              if (!main || !sections.length || !("IntersectionObserver" in window)) return;
+              const visible = new Map();
+              const setActive = () => {
+                const contact = document.querySelector("#contact");
+                const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 8;
+                const active = atBottom && contact ? contact : [...visible.entries()]
+                  .sort((a, b) => b[1] - a[1])[0]?.[0] || sections[0];
+                main.classList.add("section-focus");
+                sections.forEach((section) => section.classList.toggle("active-section", section === active));
+              };
+              window.addEventListener("scroll", setActive, { passive: true });
+              const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) visible.set(entry.target, entry.intersectionRatio);
+                  else visible.delete(entry.target);
+                });
+                setActive();
+              }, { threshold: [0.18, 0.35, 0.55, 0.75], rootMargin: "-18% 0px -28% 0px" });
+              sections.forEach((section) => observer.observe(section));
+              setActive();
+            })();
+          `,
+        }}
+      />
     </main>
   );
 }
