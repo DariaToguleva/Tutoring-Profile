@@ -27,10 +27,12 @@ export default function Home() {
   return (
     <main>
       <nav className="tabs" aria-label="Portfolio sections">
-        <a href="#intro">Intro</a>
-        <a href="#stats">Stats</a>
-        <a href="#reviews">Reviews</a>
-        <a href="#contact">Contact</a>
+        <div className="tab-pill">
+          <a href="#intro">Intro</a>
+          <a href="#stats">Stats</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
       </nav>
 
       <section className="hero section-box" id="intro">
@@ -44,13 +46,22 @@ export default function Home() {
         <div className="hero-body">
           <div className="photo-grid" aria-label="Three photo placeholders">
             <div className="photo-card large">
-              <span>Photo 1</span>
+              <img
+                src="/PHOTO-2024-07-23-14-44-12.jpg"
+                alt="Daria Toguleva"
+              />
             </div>
             <div className="photo-card">
-              <span>Photo 2</span>
+              <img
+                src="/PHOTO-2025-07-21-16-08-46 3.jpg"
+                alt="Daria tutoring"
+              />
             </div>
             <div className="photo-card">
-              <span>Photo 3</span>
+              <img
+                src="/PHOTO-2025-07-21-16-08-55 2.jpg"
+                alt="Daria portrait"
+              />
             </div>
           </div>
           <div className="hero-copy">

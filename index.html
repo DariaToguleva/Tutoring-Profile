@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Daria Toguleva | Math Tutoring</title>
+    <meta
+      name="description"
+      content="SAT Math, ACT Math, and grade 6+ math tutoring from a Georgia Tech computer science student."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Playfair+Display:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --foreground: #33222a;
+        --rose: #f3a8bd;
+        --berry: #8e3f59;
+        --ink-soft: #6b5860;
+        --line: rgba(142, 63, 89, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background:
+          radial-gradient(circle at 12% 10%, rgba(255, 223, 232, 0.9), transparent 28rem),
+          radial-gradient(circle at 84% 8%, rgba(157, 184, 163, 0.22), transparent 22rem),
+          linear-gradient(135deg, #fff7fa 0%, #fffaf2 55%, #f5fbf0 100%);
+        color: var(--foreground);
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      main {
+        overflow: hidden;
+        padding-top: 4.5rem;
+      }
+
+      .tabs {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 10;
+        display: flex;
+        width: 100%;
+        justify-content: center;
+        padding: 0.85rem;
+        background: rgba(255, 239, 245, 0.93);
+        border-bottom: 1px solid rgba(142, 63, 89, 0.22);
+        box-shadow: 0 14px 40px rgba(142, 63, 89, 0.1);
+        backdrop-filter: blur(18px);
+      }
+
+      .tab-pill {
+        display: flex;
+        gap: 0.35rem;
+        padding: 0.28rem;
+        border: 1px solid rgba(142, 63, 89, 0.24);
+        border-radius: 999px;
+        background: rgba(255, 247, 250, 0.78);
+      }
+
+      .tabs a,
+      .button,
+      .contact-links a {
+        min-height: 2.75rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .tabs a {
+        padding: 0.68rem 1.05rem;
+        background: transparent;
+        color: #8a2348;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+
+      .button:hover,
+      .contact-links a:hover,
+      .stat-card:hover,
+      .review-card:hover,
+      .photo-card:hover,
+      .graph-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(142, 63, 89, 0.14);
+      }
+
+      .tabs a:hover {
+        background: rgba(243, 168, 189, 0.22);
+        color: #7b173c;
+      }
+
+      .hero,
+      .section,
+      .contact {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 1.4rem auto;
+        padding: clamp(1.3rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 1.6rem;
+        background: rgba(255, 255, 255, 0.46);
+        box-shadow: 0 22px 70px rgba(142, 63, 89, 0.08);
+      }
+
+      .hero {
+        margin-top: 2rem;
+      }
+
+      .hero-title {
+        display: grid;
+        gap: 0.45rem;
+        justify-items: start;
+        text-align: left;
+        margin-bottom: 1.75rem;
+      }
+
+      h1,
+      h2,
+      h3,
+      .subtitle {
+        margin: 0;
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 700;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        white-space: nowrap;
+        font-size: clamp(2.6rem, 7vw, 5.2rem);
+        line-height: 1.02;
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 3.8vw, 3.25rem);
+        line-height: 1.02;
+      }
+
+      h3 {
+        font-size: 1.28rem;
+      }
+
+      .subtitle {
+        color: var(--berry);
+        font-size: clamp(1rem, 2.2vw, 1.35rem);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.9rem;
+        color: var(--berry);
+        font-weight: 800;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+      }
+
+      p {
+        color: var(--ink-soft);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+
+      .hero-body,
+      .two-column {
+        display: grid;
+        gap: clamp(1.2rem, 4vw, 3rem);
+      }
+
+      .hero-body {
+        grid-template-columns: 0.82fr 1.18fr;
+      }
+
+      .two-column {
+        grid-template-columns: 0.9fr 1.1fr;
+      }
+
+      .photo-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+
+      .photo-card {
+        min-height: 4.8rem;
+        border-radius: 1.1rem;
+        overflow: hidden;
+        background: linear-gradient(135deg, #f5b7c8, #f9d3da 50%, #bdd1bc);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .photo-card.large {
+        min-height: 10.5rem;
+        grid-row: span 2;
+      }
+
+      .photo-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+      }
+
+      .hero-copy,
+      .soft-panel {
+        padding: clamp(1.1rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 1.3rem;
+        background: rgba(255, 255, 255, 0.58);
+      }
+
+      .hero-copy p,
+      .soft-panel p {
+        margin: 0;
+      }
+
+      .hero-copy p + p,
+      .soft-panel p + p {
+        margin-top: 1rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem;
+        margin-top: 1.4rem;
+      }
+
+      .button,
+      .contact-links a {
+        padding: 0.85rem 1.15rem;
+        border: 1px solid var(--line);
+        color: var(--berry);
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.62);
+      }
+
+      .button.primary {
+        background: var(--berry);
+        color: white;
+      }
+
+      .section-heading {
+        max-width: 44rem;
+        margin-bottom: 1.6rem;
+      }
+
+      .stat-grid,
+      .review-grid,
+      .graph-grid {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .stat-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .review-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .graph-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 1rem;
+      }
+
+      .stat-card,
+      .review-card,
+      .graph-card {
+        border: 1px solid var(--line);
+        border-radius: 1.3rem;
+        background: rgba(255, 255, 255, 0.66);
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .stat-card {
+        min-height: 10.5rem;
+        padding: 1.2rem;
+      }
+
+      .stat-card strong {
+        display: block;
+        color: var(--berry);
+        font-size: clamp(2rem, 4vw, 3.4rem);
+        line-height: 1;
+      }
+
+      .stat-card span {
+        display: block;
+        margin-top: 0.8rem;
+        color: var(--ink-soft);
+        line-height: 1.45;
+      }
+
+      .graph-card,
+      .review-card {
+        padding: 1.25rem;
+      }
+
+      .graph-heading {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: start;
+        margin-bottom: 1rem;
+      }
+
+      .graph-heading span {
+        color: var(--berry);
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+
+      .bar-chart,
+      .line-chart {
+        min-height: 13rem;
+        border-radius: 1rem;
+        background:
+          linear-gradient(rgba(142, 63, 89, 0.08) 1px, transparent 1px) 0 0 / 100% 25%,
+          linear-gradient(90deg, rgba(157, 184, 163, 0.12), rgba(255, 223, 232, 0.5));
+      }
+
+      .bar-chart {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        align-items: end;
+        padding: 1rem;
+      }
+
+      .bar-item {
+        display: grid;
+        gap: 0.45rem;
+        justify-items: center;
+        color: var(--berry);
+        font-weight: 800;
+      }
+
+      .bar {
+        width: min(100%, 4.2rem);
+        border-radius: 999px 999px 0.45rem 0.45rem;
+        background: linear-gradient(180deg, var(--rose), var(--berry));
+      }
+
+      .bar.short { height: 4.2rem; }
+      .bar.medium { height: 6.5rem; }
+      .bar.tall { height: 8.8rem; }
+
+      .line-chart {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .line-segment,
+      .point {
+        position: absolute;
+      }
+
+      .line-segment {
+        height: 0.28rem;
+        border-radius: 999px;
+        background: var(--berry);
+        transform-origin: left center;
+      }
+
+      .line-segment.one {
+        left: 16%;
+        top: 62%;
+        width: 34%;
+        transform: rotate(-22deg);
+      }
+
+      .line-segment.two {
+        left: 46%;
+        top: 45%;
+        width: 34%;
+        transform: rotate(-24deg);
+      }
+
+      .point {
+        width: 1rem;
+        height: 1rem;
+        border: 3px solid white;
+        border-radius: 50%;
+        background: var(--berry);
+        box-shadow: 0 0 0 4px rgba(142, 63, 89, 0.16);
+      }
+
+      .point span {
+        position: absolute;
+        left: 50%;
+        bottom: 1.1rem;
+        transform: translateX(-50%);
+        color: var(--berry);
+        font-weight: 900;
+      }
+
+      .p1 { left: 15%; top: 59%; }
+      .p2 { left: 45%; top: 42%; }
+      .p3 { left: 75%; top: 23%; }
+
+      .contact {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 2rem;
+        align-items: center;
+        margin-bottom: 2rem;
+        background: linear-gradient(135deg, #ffe1ea, #f7fbf0);
+      }
+
+      .contact h2 {
+        font-size: clamp(2.2rem, 5vw, 4.5rem);
+      }
+
+      .contact-links {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-body,
+        .two-column,
+        .contact,
+        .graph-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stat-grid,
+        .review-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .tabs {
+          justify-content: start;
+          overflow-x: auto;
+        }
+
+        .hero,
+        .section,
+        .contact {
+          width: min(100% - 1rem, 1120px);
+        }
+
+        h1 {
+          white-space: normal;
+        }
+
+        .photo-grid,
+        .stat-grid,
+        .review-grid,
+        .contact-links {
+          grid-template-columns: 1fr;
+        }
+
+        .photo-card,
+        .photo-card.large {
+          min-height: 14rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="tabs" aria-label="Portfolio sections">
+        <div class="tab-pill">
+          <a href="#intro">Intro</a>
+          <a href="#stats">Stats</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <section class="hero" id="intro">
+        <div class="hero-title">
+          <h1>Daria Toguleva</h1>
+          <p class="subtitle">SAT Math Section, ACT Math Section, and school math tutoring</p>
+        </div>
+
+        <div class="hero-body">
+          <div class="photo-grid" aria-label="Three photos of Daria">
+            <div class="photo-card large">
+              <img src="public/PHOTO-2024-07-23-14-44-12.jpg" alt="Daria Toguleva" />
+            </div>
+            <div class="photo-card">
+              <img src="public/PHOTO-2025-07-21-16-08-46%203.jpg" alt="Daria tutoring" />
+            </div>
+            <div class="photo-card">
+              <img src="public/PHOTO-2025-07-21-16-08-55%202.jpg" alt="Daria portrait" />
+            </div>
+          </div>
+
+          <div class="hero-copy">
+            <p>
+              Hi, I am an incoming second-year computer science student at Georgia Institute of Technology,
+              and I have been tutoring for over four years. I help students with ACT Math, SAT Math, and math
+              classes from grade 6 through AP, dual enrollment, and college-level work.
+            </p>
+            <p>
+              I work with students who need math to feel less stressful and more structured, whether they are
+              preparing for a test, catching up in class, or trying to push a strong grade even higher.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a class="button primary" href="https://www.linkedin.com/in/daria-toguleva">LinkedIn</a>
+          <a class="button" href="https://www.facebook.com/profile.php?id=61569187016152">Facebook</a>
+        </div>
+      </section>
+
+      <section class="section two-column">
+        <div>
+          <p class="eyebrow">Experience</p>
+          <h2>A tutor with strong math roots and real test experience.</h2>
+        </div>
+        <div class="soft-panel">
+          <p>
+            I earned 5s on the AP Calculus BC and AP Statistics exams, finished high school with a 4.3 GPA,
+            and scored a 1500 on the SAT. My approach is practical: build the missing foundation, practice
+            the right question types, and help students stop feeling like math is a mystery language.
+          </p>
+          <p>
+            I started by volunteering as a tutor in my high school's tutoring club, where I realized how much
+            I enjoyed teaching. That experience grew into a real passion for helping students and eventually
+            turned into my own tutoring business.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="stats">
+        <div class="section-heading">
+          <p class="eyebrow">Stats</p>
+          <h2>A few numbers behind the tutoring.</h2>
+          <p>I track student progress so each class stays focused.</p>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card"><strong>4+ years</strong><span>teaching ACT, SAT, and school math</span></article>
+          <article class="stat-card"><strong>1500</strong><span>SAT score</span></article>
+          <article class="stat-card"><strong>5s</strong><span>AP Calculus BC and AP Statistics scores</span></article>
+          <article class="stat-card"><strong>4.3</strong><span>high school GPA</span></article>
+        </div>
+
+        <div class="graph-grid">
+          <article class="graph-card">
+            <div class="graph-heading">
+              <h3>Class Math Growth</h3>
+              <span>average letter grade progress</span>
+            </div>
+            <div class="bar-chart" aria-label="Math grades improved from C plus to B plus">
+              <div class="bar-item"><span>C+</span><div class="bar short"></div><small>Start</small></div>
+              <div class="bar-item"><span>B</span><div class="bar medium"></div><small>6 weeks</small></div>
+              <div class="bar-item"><span>B+</span><div class="bar tall"></div><small>12 weeks</small></div>
+            </div>
+            <p>With consistent classes, students often improved by about one letter grade in their math course.</p>
+          </article>
+
+          <article class="graph-card">
+            <div class="graph-heading">
+              <h3>SAT Math Growth</h3>
+              <span>sample student score trend</span>
+            </div>
+            <div class="line-chart" aria-label="SAT Math scores improved from 610 to 730">
+              <div class="line-segment one"></div>
+              <div class="line-segment two"></div>
+              <div class="point p1"><span>610</span></div>
+              <div class="point p2"><span>670</span></div>
+              <div class="point p3"><span>730</span></div>
+            </div>
+            <p>
+              For SAT Math, students who met consistently improved by 100+ points, with larger gains depending
+              on class frequency and practice time.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="reviews">
+        <div class="section-heading">
+          <p class="eyebrow">Reviews</p>
+          <h2>Kind words from students and families.</h2>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <p>"She made ACT math feel organized instead of overwhelming. My daughter finally knew what to practice each week."</p>
+            <strong>Melissa R.</strong>
+          </article>
+          <article class="review-card">
+            <p>"The explanations were calm, clear, and actually stuck. I went from guessing to solving with a plan."</p>
+            <strong>Jordan M.</strong>
+          </article>
+          <article class="review-card">
+            <p>"Our sessions were focused but never stressful. She helped me catch up in precalculus and feel confident again."</p>
+            <strong>Anika S.</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Need help with math?</h2>
+          <p>Reach out for ACT Math, SAT Math, grade 6+ math, AP math, dual enrollment math, or regular class support.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://www.linkedin.com/in/daria-toguleva">LinkedIn</a>
+          <a href="https://www.facebook.com/profile.php?id=61569187016152">Facebook</a>
+          <a href="mailto:hello@example.com">Email me</a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
