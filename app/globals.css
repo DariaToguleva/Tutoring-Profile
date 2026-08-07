@@ -50,19 +50,18 @@ main {
 
 .tabs {
   position: fixed;
-  top: 0;
-  left: 0;
+  top: 0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 10;
   display: flex;
-  width: 100%;
+  width: fit-content;
   justify-content: center;
   margin: 0;
-  padding: 0.85rem;
-  background: rgba(255, 239, 245, 0.93);
-  border-bottom: 1px solid rgba(142, 63, 89, 0.22);
-  border-radius: 0;
-  box-shadow: 0 14px 40px rgba(142, 63, 89, 0.1);
-  backdrop-filter: blur(18px);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 .tab-pill {
@@ -71,7 +70,9 @@ main {
   padding: 0.28rem;
   border: 1px solid rgba(142, 63, 89, 0.24);
   border-radius: 999px;
-  background: rgba(255, 247, 250, 0.78);
+  background: rgba(255, 247, 250, 0.9);
+  box-shadow: 0 14px 40px rgba(142, 63, 89, 0.12);
+  backdrop-filter: blur(18px);
 }
 
 .tabs a,
@@ -133,7 +134,7 @@ main {
   display: grid;
   grid-template-columns: 0.82fr 1.18fr;
   gap: clamp(1.2rem, 4vw, 3rem);
-  align-items: stretch;
+  align-items: center;
 }
 
 .eyebrow {
@@ -238,8 +239,12 @@ h2 {
   gap: 0.85rem;
 }
 
+.single-photo {
+  grid-template-columns: 1fr;
+}
+
 .photo-card {
-  min-height: 4.8rem;
+  min-height: 24rem;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 1.1rem;
   background:
@@ -261,6 +266,7 @@ h2 {
   height: 100%;
   object-fit: cover;
   object-position: center center;
+  transform: scale(1.35);
 }
 
 .photo-card:has(img) {
@@ -269,7 +275,7 @@ h2 {
 }
 
 .photo-card.large {
-  min-height: 10.5rem;
+  min-height: 26rem;
   grid-row: span 2;
 }
 
@@ -285,6 +291,17 @@ h2 {
   border-radius: 1.6rem;
   background: rgba(255, 255, 255, 0.46);
   box-shadow: 0 22px 70px rgba(142, 63, 89, 0.08);
+  transition: opacity 220ms ease, filter 220ms ease, transform 220ms ease;
+}
+
+main.section-focus .section-box:not(.active-section) {
+  opacity: 0.48;
+  filter: saturate(0.72);
+}
+
+main.section-focus .section-box.active-section {
+  opacity: 1;
+  filter: none;
 }
 
 .two-column {
@@ -351,6 +368,7 @@ h2 {
   margin-top: 0.8rem;
   color: var(--ink-soft);
   line-height: 1.45;
+  white-space: pre-line;
 }
 
 .graph-grid {
